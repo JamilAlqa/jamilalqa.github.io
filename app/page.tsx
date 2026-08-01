@@ -4,12 +4,9 @@ import { Button } from "@/components/ui/button"
 import { GradientButton } from "@/components/ui/gradient-button"
 import { GradientText } from "@/components/ui/gradient-text"
 import TechStack from "@/components/tech-stack"
-import CareerTimeline from "@/components/career-timeline"
 import ProjectShowcase from "@/components/project-showcase"
-import Education from "@/components/education"
 import InteractiveBackground from "@/components/interactive-background"
 import CustomCursor from "@/components/custom-cursor"
-import InteractiveCard from "@/components/interactive-card"
 import FloatingIcons from "@/components/floating-icons"
 import ScrollProgress from "@/components/scroll-progress"
 import FunBackground from "@/components/fun-background"
@@ -116,72 +113,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 px-4 md:px-6 bg-confetti">
-        <div className="container max-w-4xl mx-auto">
-          <FunText text="About Me" className="mb-12 text-center" variant="default" size="xl" />
-
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative aspect-square rounded-lg overflow-hidden shadow-card">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 mix-blend-overlay" />
-              <Image src="/placeholder.svg?height=600&width=600" alt="Jamil working" fill className="object-cover" />
-            </div>
-
-            <div className="space-y-6 font-sans">
-              <p className="text-lg">
-                As the CTO of <GradientText variant="default">Damodi</GradientText>, I lead the development of mobile
-                applications and technology infrastructure, focusing on machine learning models for user preference
-                prediction.
-              </p>
-
-              <p className="text-lg">
-                Currently pursuing a Data Science degree at{" "}
-                <GradientText variant="accent">The Pennsylvania State University</GradientText>, I combine academic
-                knowledge with practical experience in building scalable systems and leading development teams.
-              </p>
-
-              <p className="text-lg">
-                I strive to have a positive impact in every endeavor I partake in. My{" "}
-                <span className="text-gradient font-bold">youth</span> and{" "}
-                <span className="text-gradient-accent font-bold">fresh perspective</span> allow me to approach problems
-                with creativity and innovation that sets me apart professionally.
-              </p>
-
-              <div className="pt-4">
-                <GradientButton variant="accent" asChild className="rounded-full font-heading shadow-purple-glow">
-                  <a href="tel:+12158136565">Contact: (215) 813-6565</a>
-                </GradientButton>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Education Section */}
-      <section id="education" className="py-20 px-4 md:px-6 bg-dots">
-        <div className="container max-w-4xl mx-auto">
-          <FunText text="Education" className="mb-12 text-center" variant="accent" size="xl" />
-          <InteractiveCard title="Education" className="max-w-2xl mx-auto" variant="glass">
-            <Education />
-          </InteractiveCard>
-        </div>
-      </section>
-
       {/* Tech Stack Section */}
-      <section id="skills" className="py-20 px-4 md:px-6 bg-stripes">
+      <section id="skills" className="py-20 px-4 md:px-6 bg-confetti">
         <div className="container max-w-4xl mx-auto">
           <FunText text="Tech Stack" className="mb-12 text-center" variant="default" size="xl" />
           <div className="bg-glass rounded-lg shadow-card p-6">
             <TechStack />
           </div>
-        </div>
-      </section>
-
-      {/* Career Timeline */}
-      <section id="experience" className="py-20 px-4 md:px-6 bg-confetti">
-        <div className="container max-w-4xl mx-auto">
-          <FunText text="Career Journey" className="mb-12 text-center" variant="accent" size="xl" />
-          <CareerTimeline />
         </div>
       </section>
 
