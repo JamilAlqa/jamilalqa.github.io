@@ -78,23 +78,31 @@ export default function ProjectShowcase() {
           >
             <Card className="border-none shadow-lg bg-gradient-card overflow-hidden">
               <CardContent className="p-0">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <motion.div
-                    className="relative aspect-video overflow-hidden rounded-l-lg"
-                    whileHover={{ scale: 1.03 }}
-                    transition={{ type: "spring", stiffness: 300 }}
+                <div className="grid md:grid-cols-2 items-stretch">
+                  <div
+                    className={`relative flex items-center justify-center p-6 md:p-8 bg-gradient-to-br ${projects[currentIndex].gradient}`}
                   >
-                    <Image
-                      src={projects[currentIndex].image || "/placeholder.svg"}
-                      alt={`${projects[currentIndex].title} screenshot`}
-                      fill
-                      className="object-cover"
-                    />
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${projects[currentIndex].gradient} opacity-10`}
-                    />
-                  </motion.div>
-                  <div className="p-6 flex flex-col justify-between">
+                    <motion.div
+                      className="w-full overflow-hidden rounded-lg shadow-2xl ring-1 ring-white/25"
+                      whileHover={{ scale: 1.03 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <div className="flex items-center gap-1.5 bg-black/30 px-3 py-2">
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
+                      </div>
+                      <div className="relative aspect-video">
+                        <Image
+                          src={projects[currentIndex].image || "/placeholder.svg"}
+                          alt={`${projects[currentIndex].title} screenshot`}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    </motion.div>
+                  </div>
+                  <div className="p-6 md:p-8 flex flex-col justify-between">
                     <div>
                       <motion.h3
                         className="text-2xl font-bold mb-4 font-heading flex items-center gap-2"
