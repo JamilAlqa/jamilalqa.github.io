@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GradientButton } from "@/components/ui/gradient-button"
 import { GradientText } from "@/components/ui/gradient-text"
-import { ChevronLeft, ChevronRight, ExternalLink, Lightbulb } from "lucide-react"
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
 
 export default function ProjectShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -16,21 +16,31 @@ export default function ProjectShowcase() {
 
   const projects = [
     {
+      title: "Damodi",
+      tagline: "Business travel on autopilot.",
+      description:
+        "An AI-powered corporate travel platform that autonomously plans, books, and manages multimodal business travel. As CTO I built the machine learning model behind its user preference prediction and automated journey booking, and directed the team that launched the companion app on iOS and Android. I also trained a large language model to review grant applications and suggest improvements.",
+      image: "/projects/damodi.jpg",
+      tags: ["Python", "Machine Learning", "LLMs", "Node.js", "Flutter", "AWS"],
+      gradient: "from-emerald-600 to-blue-700",
+      icon: "✈️",
+    },
+    {
       title: "Motive",
       tagline: "The cool wagon market, in real time.",
       description:
         "A live automotive marketplace built around real dealer inventory and pricing rather than a static catalog. Browse the market overview, drill into a full live market for any model, and search live listings — every page reflects what's actually for sale right now.",
-      image: "/placeholder.svg?height=600&width=800",
+      image: "/projects/motive.jpg",
       tags: ["Next.js", "TypeScript", "Tailwind CSS", "Visor API"],
       gradient: "from-blue-600 to-indigo-700",
       icon: "🚗",
     },
     {
       title: "Spark",
-      tagline: "The public record for ideas.",
+      tagline: "A home for ideas in the open.",
       description:
-        "A platform where every idea — product, research, concept, or conversation — gets a living, versioned page: pitch, trials, team, and an executable context bundle an AI agent can pick up and run with. Forks carry lineage, so sharing early becomes proof of priority instead of a risk.",
-      image: "/placeholder.svg?height=600&width=800",
+        "Every idea — product, research, concept, or conversation — gets a living page: its story, demos, decisions, and team, backed by a timestamped history. Forks carry lineage, so sharing early becomes your proof rather than your risk.",
+      image: "/projects/spark.jpg",
       tags: ["Next.js", "TypeScript", "Tailwind CSS"],
       gradient: "from-violet-600 to-indigo-800",
       icon: "💡",
@@ -40,37 +50,10 @@ export default function ProjectShowcase() {
       tagline: "Restaurant discovery, swipe-style.",
       description:
         "A dating-app-inspired way to find where to eat: swipe through restaurants matched to your cuisine, price range, distance, and available time slots, then request a reservation straight from a match. Also in development as a native mobile app.",
-      image: "/placeholder.svg?height=600&width=800",
+      image: "/projects/savour.jpg",
       tags: ["Next.js", "React", "Tailwind CSS", "Expo"],
       gradient: "from-indigo-600 to-violet-700",
       icon: "🍽️",
-    },
-    {
-      title: "ML Model for Travel Preferences",
-      description:
-        "Designed, developed, and deployed a machine learning model for user preference prediction in Python. Created data capture operations to model travel preferences and automated journey booking by outputting desirable end-to-end trips for travelers.",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["Python", "Machine Learning", "Data Modeling", "AWS"],
-      gradient: "from-blue-600 to-blue-800",
-      icon: "🧠",
-    },
-    {
-      title: "Mobile App Development",
-      description:
-        "Directed team of developers on application launch for Android and iOS using Node.js and Flutter/Dart. Deployed native frontend libraries for enhanced performance and focused on user-centric design by iterating after test trials and feedback.",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["Node.js", "Flutter", "Dart", "API Integration"],
-      gradient: "from-indigo-600 to-indigo-800",
-      icon: "📱",
-    },
-    {
-      title: "LLM Training for Grant Applications",
-      description:
-        "Trained a Large Language Model to handle grant application reviews and suggestions, streamlining the review process and improving efficiency in application handling.",
-      image: "/placeholder.svg?height=600&width=800",
-      tags: ["AI", "LLM", "Python", "NLP"],
-      gradient: "from-slate-600 to-slate-800",
-      icon: "🤖",
     },
   ]
 
@@ -101,16 +84,15 @@ export default function ProjectShowcase() {
                     whileHover={{ scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${projects[currentIndex].gradient} opacity-10`}
-                    />
                     <Image
                       src={projects[currentIndex].image || "/placeholder.svg"}
-                      alt={projects[currentIndex].title}
+                      alt={`${projects[currentIndex].title} screenshot`}
                       fill
                       className="object-cover"
                     />
-                    <div className="absolute top-4 left-4 text-4xl">{projects[currentIndex].icon}</div>
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-br ${projects[currentIndex].gradient} opacity-10`}
+                    />
                   </motion.div>
                   <div className="p-6 flex flex-col justify-between">
                     <div>
@@ -123,12 +105,13 @@ export default function ProjectShowcase() {
                         <GradientText variant={currentIndex === 0 ? "default" : "accent"}>
                           {projects[currentIndex].title}
                         </GradientText>
-                        <motion.div
+                        <motion.span
+                          className="text-2xl"
                           animate={{ rotate: [0, 5, -5, 5, 0] }}
                           transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, repeatType: "reverse" }}
                         >
-                          <Lightbulb className="h-5 w-5 text-blue-600" />
-                        </motion.div>
+                          {projects[currentIndex].icon}
+                        </motion.span>
                       </motion.h3>
                       {projects[currentIndex].tagline && (
                         <motion.p
