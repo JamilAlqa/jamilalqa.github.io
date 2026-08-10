@@ -1,10 +1,10 @@
-import Image from "next/image"
 import { Github, Linkedin, Mail, Download, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { GradientButton } from "@/components/ui/gradient-button"
 import { GradientText } from "@/components/ui/gradient-text"
 import TechStack from "@/components/tech-stack"
 import ProjectShowcase from "@/components/project-showcase"
+import HeroBanner from "@/components/hero-banner"
 import InteractiveBackground from "@/components/interactive-background"
 import CustomCursor from "@/components/custom-cursor"
 import FloatingIcons from "@/components/floating-icons"
@@ -20,21 +20,13 @@ export default function Home() {
       <FloatingIcons />
       <FunBackground />
 
+      <HeroBanner />
+
       {/* Hero Section */}
-      <section className="relative h-screen flex flex-col justify-center items-center px-4 md:px-6">
+      <section className="relative min-h-[calc(100vh-11rem)] md:min-h-[calc(100vh-15rem)] flex flex-col justify-center items-center px-4 md:px-6 py-16">
         <InteractiveBackground />
 
         <div className="container relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto space-y-8">
-          <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 shadow-blue-glow animate-float">
-            <Image
-              src="/placeholder.svg?height=400&width=400"
-              alt="Jamil Alqatanani"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-
           <div className="space-y-4">
             <FunText text="Jamil Alqatanani" variant="vibrant" size="2xl" className="font-bold tracking-tight" />
             <p className="text-xl md:text-2xl font-heading">

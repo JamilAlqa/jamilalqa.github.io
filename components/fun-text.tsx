@@ -12,7 +12,9 @@ interface FunTextProps {
 }
 
 export default function FunText({ text, className, variant = "default", size = "lg", animate = true }: FunTextProps) {
-  const letters = text.split("")
+  // Letters animate individually, but each word is kept on one line so
+  // headings never break mid-word on narrow screens.
+  const words = text.split(" ")
 
   const container = {
     hidden: { opacity: 0 },
@@ -65,24 +67,30 @@ export default function FunText({ text, className, variant = "default", size = "
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
+      aria-label={text}
     >
-      {letters.map((letter, index) => (
-        <motion.span
-          key={index}
-          variants={child}
-          className="inline-block"
-          whileHover={
-            animate
-              ? {
-                  y: -3,
-                  scale: 1.1,
-                  transition: { type: "spring", stiffness: 300 },
-                }
-              : undefined
-          }
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
+      {words.map((word, wordIndex) => (
+        <span key={wordIndex} className="inline-block whitespace-nowrap" aria-hidden="true">
+          {word.split("").map((letter, index) => (
+            <motion.span
+              key={index}
+              variants={child}
+              className="inline-block"
+              whileHover={
+                animate
+                  ? {
+                      y: -3,
+                      scale: 1.1,
+                      transition: { type: "spring", stiffness: 300 },
+                    }
+                  : undefined
+              }
+            >
+              {letter}
+            </motion.span>
+          ))}
+          {wordIndex < words.length - 1 && "\u00A0"}
+        </span>
       ))}
     </motion.h2>
   )
