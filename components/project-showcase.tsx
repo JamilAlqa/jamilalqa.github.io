@@ -28,7 +28,7 @@ const projects: Project[] = [
     title: "Damodi",
     tagline: "Business travel on autopilot.",
     description:
-      "An AI-powered corporate travel platform that autonomously plans, books, and manages multimodal business travel. As CTO I built the machine learning model behind its user preference prediction and automated journey booking, and directed the team that launched the companion app on iOS and Android. I also trained a large language model to review grant applications and suggest improvements.",
+      "An AI-powered corporate travel platform that autonomously plans, books, and manages multimodal business travel. As Tech Lead I built the machine learning model behind its user preference prediction and automated journey booking, and directed the team that launched the companion app on iOS and Android. I also trained a large language model to review grant applications and suggest improvements.",
     motif: "network",
     palette: { bg: "#D9F0E2", accent: "#167F3D", ink: "#082814" },
     kind: "Product",

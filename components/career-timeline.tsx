@@ -8,12 +8,28 @@ import { GradientText } from "@/components/ui/gradient-text"
 export default function CareerTimeline() {
   const careerSteps = [
     {
-      period: "January 2023 - Present",
-      role: "Chief Technical Officer",
+      period: "November 2026 - Present",
+      role: "Delivery Consultant, Data & AI",
+      company: "Tenth Revolution Group",
+      description:
+        "Partner with clients to deliver their data and AI initiatives, scoping technical needs and matching AI/LLM engineering, ML engineering, and DevOps talent to each project.",
+      icon: "🤝",
+    },
+    {
+      period: "January 2025 - November 2026",
+      role: "Tech Lead & Equity Partner",
       company: "Damodi",
       description:
-        "Leading development of mobile app and technology infrastructure. Designed and deployed machine learning models for user preference prediction. Directed team of developers on application launch for Android and iOS using Node.js and Flutter/Dart.",
+        "Architected the platform as Node.js REST services behind two Flutter clients, with a Python ML service on AWS. Built a RAPTOR-based multimodal journey planner and an LLM pipeline for natural-language travel requests. Shipped the iOS and Android booking app to the App Store and led the team through Jira sprints.",
       icon: "🚀",
+    },
+    {
+      period: "January 2023 - January 2025",
+      role: "Data Scientist",
+      company: "Damodi",
+      description:
+        "Trained PyTorch neural networks and k-NN clustering on user preference vectors to personalize journey ranking, evaluated in Amazon SageMaker. Prototyped graph-based route optimization with A* search and designed the SQL data model for users, journeys, and provider data.",
+      icon: "🧠",
     },
     {
       period: "June - December 2022",
@@ -111,7 +127,7 @@ export default function CareerTimeline() {
         const isEven = index % 2 === 0
 
         return (
-          <motion.div key={index} variants={item} className="relative" ref={itemRefs.current[index]}>
+          <motion.div key={index} variants={item} className="relative pl-14" ref={itemRefs.current[index]}>
             {index !== careerSteps.length - 1 && (
               <div className="absolute left-[24px] top-[60px] bottom-0 w-[2px] bg-gradient-to-b from-blue-500 to-violet-500" />
             )}

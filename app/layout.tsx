@@ -25,8 +25,8 @@ const spaceMono = Space_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Jamil Alqatanani | CTO Portfolio",
-  description: "Portfolio of Jamil Alqatanani, Chief Technical Officer",
+  title: "Jamil Alqatanani | Tech Lead Portfolio",
+  description: "Portfolio of Jamil Alqatanani, Tech Lead & Equity Partner",
     generator: 'v0.dev'
 }
 
