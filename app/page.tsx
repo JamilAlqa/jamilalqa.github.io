@@ -11,6 +11,7 @@ import FloatingIcons from "@/components/floating-icons"
 import ScrollProgress from "@/components/scroll-progress"
 import FunBackground from "@/components/fun-background"
 import FunText from "@/components/fun-text"
+import CareerTimeline from "@/components/career-timeline"
 
 export default function Home() {
   return (
@@ -29,11 +30,8 @@ export default function Home() {
         <div className="container relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto space-y-8">
           <div className="space-y-4">
             <FunText text="Jamil Alqatanani" variant="vibrant" size="2xl" className="font-bold tracking-tight" />
-            <p className="text-xl md:text-2xl font-heading">
-              <GradientText variant="accent">Chief Technical Officer</GradientText>
-            </p>
-            <p className="text-lg md:text-xl max-w-2xl mx-auto">
-              Building the future of technology at <span className="font-semibold text-gradient">Damodi</span>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto font-heading">
+              <GradientText variant="accent">Connecting people through technology</GradientText>
               <span className="inline-block ml-2">
                 <Sparkles className="h-5 w-5 text-blue-600" />
               </span>
@@ -94,6 +92,14 @@ export default function Home() {
           >
             <path d="M12 5v14M5 12l7 7 7-7" />
           </svg>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-4 md:px-6">
+        <div className="container max-w-4xl mx-auto">
+          <FunText text="Experience" className="mb-12 text-center" variant="default" size="xl" />
+          <CareerTimeline />
         </div>
       </section>
 
